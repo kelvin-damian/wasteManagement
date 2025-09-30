@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanCity+🌏</title>
+    <!-- =======================================BOOTSTRAP & CSS LINK=========================================================================== -->
+    <link rel="stylesheet" href="./../asset/styles/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- =========================================NAVIGATION HEADER MENU AND LIST======================================================= -->
+    <header class="z-3 position-sticky top-0">
+        <nav class="navbar navbar-expand-lg navbar-light header-bg shadow-sm border-bottom">
+            <div class="container-fluid d-flex align-items-center justify-content-between">
+
+                <!-- <div class="d-flex align-items-center justify-content-between"> -->
+                <!-- =================================brand image========================================= -->
+                <a class="navbar-brand d-flex gap-1" href="./../index.html">
+                    <span class="position-relative">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-recycle text-success">
+                            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5">
+                            </path>
+                            <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12">
+                            </path>
+                            <path d="m14 16-3 3 3 3"></path>
+                            <path d="M8.293 13.596 7.196 9.5 3.1 10.598"></path>
+                            <path
+                                d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843">
+                            </path>
+                            <path d="m13.378 9.633 4.096 1.098 1.097-4.096"></path>
+                        </svg>
+
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-leaf position-absolute top-0 start-50 text-success">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z">
+                            </path>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                        </svg>
+                    </span>
+
+                    <span class="text-foreground fs-4 fw-bold">
+                        CleanCity
+                    </span>
+
+                    <span class="text-success fs-4 fw-medium">+</span>
+                </a>
+
+                <!-- Mobile Toggle Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- =================================Desktop navigation================================================== -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul id="active_pill" class="navbar-nav nav-pills ms-auto column-gap-5 font-medium fs-6">
+                        <li class="nav-item list_item">
+                            <a class="nav-link" aria-current="page" href="./../index.html">Home</a>
+                        </li>
+
+                        <li class="nav-item list_item">
+                            <a class="nav-link" href="./categories.html">Categories</a>
+                        </li>
+
+                        <li class="nav-item list_item">
+                            <a class="nav-link" href="./recycling_tracker.html">Tracker</a>
+                        </li>
+
+                        <li class="nav-item list_item">
+                            <a class="nav-link" href="./pledges.html">Pledges</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- </div> -->
+
+
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- category -->
+    <section class="py-5 header-bg">
+        <div class="comtainer mx auto mx-4">
+            <!-- header -->
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold mb-4">
+                    Waste Categories & Disposal Guide
+                </h1>
+
+                <p class="text-lgs muted-foreground mb-8  mx-auto w-50 ">
+                    Learn about different types of waste and how to dispose of them properly for maximum environmental
+                    impact.
+                </p>
+
+                <button id="randomFactBtn"
+                    class="btn btn-success  items-center justify-center gap-2 whitespace-nowrap rounded-md shadow-sm font-medium text-white  px-4 py-2 ">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-lightbulb mr-2 h-5 w-5" data-component-line="133"
+                        data-component-file="WasteCategories.tsx" data-component-name="Lightbulb">
+                        <path
+                            d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5">
+                        </path>
+                        <path d="M9 18h6"></path>
+                        <path d="M10 22h4"></path>
+                    </svg>
+                    Did You Know?
+                </button>
+            </div>
+
+            <!-- categories of disposals -->
+            <div class="mx-auto" style="max-width: 850px;">
+                <div class="accordion" id="wasteCategoriesAccordion">
+
+                    <!-- plastic waste -->
+                    <div class="card shadow-sm border-0 mb-3" id="plastic">
+                        <div class="card-header bg-transparent" id="headingPlastic">
+                            <h2 class="mb-0">
+                                <button
+                                    class="btn btn-link text-decoration-none w-100 text-start d-flex align-items-center justify-content-between"
+                                    type="button" data-bs-toggle="collapse" data-bs-target="#collapsePlastic"
+                                    aria-expanded="false" aria-controls="collapsePlastic">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="fs-2">🔵</div>
+                                        <div>
+                                            <h3 class="fs-5 fw-semibold mb-1 text-muted">Plastic Waste <span
+                                                    class="badge text-plastic ms-2 border border-rounded"
+                                                    style="color: var(--plastic);">#1-7</span></h3>
+                                            <p class="text-muted small mb-0">Bottles, containers, bags, and packaging
+                                                materials made from various plastic polymers.</p>
+                                        </div>
+                                    </div>
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="accordion-icon text-muted">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </button>
+                            </h2>
+
+                        </div>
+
+                        <div id="collapsePlastic" class="accordion-collapse collapse show"
+                            aria-labelledby="headingPlastic" data-bs-parent="#wasteCategoriesAccordion">
+                            <div class="card-body">
+                                <div class="row g-2">
+                                    <div class="col-md-6 pb-6 p-6">
+                                        <h4 class="fs-6 fw-semibold mb-3 d-flex align-items-center gap-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-recycle h-4 w-4 text-primary">
+                                                <path
+                                                    d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5">
+                                                </path>
+                                                <path
+                                                    d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12">
+                                                </path>
+                                                <path d="m14 16-3 3 3 3"></path>
+                                                <path d="M8.293 13.596 7.196 9.5 3.1 10.598"></path>
+                                                <path
+                                                    d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843">
+                                                </path>
+                                                <path d="m13.378 9.633 4.096 1.098 1.097-4.096"></path>
+                                            </svg>
+                                            Disposal Tips
+                                        </h4>
+
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span class="bg-success rounded-circle mt-2"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;"></span>
+                                                <span class="small">Clean containers before recycling</span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span class="bg-success rounded-circle mt-2"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span><span class="small">Remove caps and lids (recycle
+                                                    separately)</span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span class="bg-success rounded-circle mt-2"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;"></span>
+                                                <span class="small">Check recycling codes (1-7)</span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2">
+                                                <span class="bg-success rounded-circle mt-2"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span><span class="small">Avoid putting plastic bags in curbside
+                                                    recycling</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+
+                                    <div class="col-md-6">
+                                        <h4 class="fs-6 fw-semibold mb-3 d-flex align-items-center gap-2 text-muted">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-trash2  text-muted">
+                                                <path d="M3 6h18"></path>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                                <line x1="10" x2="10" y1="11" y2="17"></line>
+                                                <line x1="14" x2="14" y1="11" y2="17"></line>
+                                            </svg>
+                                            Common Examples
+                                        </h4>
+
+                                        <div class="d-flex flex-nowrap gap-2 mb-3">
+                                            <span class="badge list_item text-muted">Water bottles</span>
+                                            <span class="badge list_item text-muted">Food containers</span>
+                                            <span class="badge list_item text-muted">Plastic bags</span>
+                                            <span class="badge list_item text-muted">Yogurt cups</span>
+                                        </div>
+
+                                        <div
+                                            class="p-3 border rounded bg-plastic bg-opacity-10 border-plastic border-opacity-20 w-100">
+                                            <h5 class="fs-6 fw-medium mb-1 d-flex align-items-center gap-2 text-muted">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="lucide lucide-zap">
+                                                    <path
+                                                        d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z">
+                                                    </path>
+                                                </svg>
+                                                Environmental Impact
+                                            </h5>
+                                            <p class="text-muted small mb-0">Takes 450+ years to decompose naturally</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- organic waste -->
+                    <div class="card shadow-sm border-0 mb-3" id="organic">
+                        <div class="card-header bg-transparent" id="headingOrganic">
+                            <h2 class="mb-0">
+                                <button
+                                    class="btn btn-link text-decoration-none w-100 text-start d-flex align-items-center justify-content-between"
+                                    type="button" data-bs-toggle="collapse" data-bs-target="#collapseOrganic"
+                                    aria-expanded="false" aria-controls="collapseOrganic">
+                                    <div class="d-flex p-6 gap-3">
+                                        <div class="fs-2">🟢</div>
+                                        <div>
+                                            <h3 class="fs-5 fw-semibold mb-1 text-muted">Organic Waste <span
+                                                    class="badge border border-rounded  ms-2"
+                                                    style="color: hsl(var(--organic)); font-size: 0.75rem;">COMPOST</span>
+                                            </h3>
+                                            <p class="text-muted small mb-0">Food scraps, yard waste, and other
+                                                biodegradable materials.</p>
+                                        </div>
+                                    </div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="accordion-icon text-muted">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </button>
+                            </h2>
+                        </div>
+
+                        <div id="collapseOrganic" class="accordion-collapse collapse" aria-labelledby="headingOrganic"
+                            data-bs-parent="#wasteCategoriesAccordion">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6 pb-6 p-6">
+                                        <h4 class="fs-6 fw-semibold mb-3 d-flex align-items-center gap-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                viewBox="0 0 24 24" fill="none" stroke="#198754" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path
+                                                    d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5">
+                                                </path>
+                                                <path
+                                                    d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12">
+                                                </path>
+                                                <path d="m14 16-3 3 3 3"></path>
+                                                <path d="M8.293 13.596 7.196 9.5 3.1 10.598"></path>
+                                                <path
+                                                    d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843">
+                                                </path>
+                                                <path d="m13.378 9.633 4.096 1.098 1.097-4.096"></path>
+                                            </svg>
+                                            Disposal Tips
+                                        </h4>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="d-flex align-items-start gap-2 mb-2"><span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;"></span><span
+                                                    class="small">Compost at home or use municipal composting</span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2 mb-2"><span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;"></span><span
+                                                    class="small">Separate meat and dairy if required</span></li>
+                                            <li class="d-flex align-items-start gap-2 mb-2"><span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;"></span><span
+                                                    class="small">Keep organic waste separate from recyclables</span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2"><span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;"></span><span
+                                                    class="small">Use compostable bags when available</span></li>
+                                        </ul>
+                                    </div>
+
+                                    <!-- examples -->
+                                    <div class="col-md-6">
+                                        <h4 class="fs-6 fw-semibold mb-3 d-flex align-items-center gap-2 text-muted">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-trash2  text-muted">
+                                                <path d="M3 6h18"></path>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                                <line x1="10" x2="10" y1="11" y2="17"></line>
+                                                <line x1="14" x2="14" y1="11" y2="17"></line>
+                                            </svg>
+                                            Common Examples
+                                        </h4>
+                                        <div class="d-flex gap-2 flex-wrap mb-2">
+                                            <span class="badge list_item text-muted">Fruit Peels</span>
+                                            <span class="badge list_item text-muted">Vegetable scrap</span>
+                                            <span class="badge list_item text-muted">Coffee grounds</span>
+                                            <span class="badge list_item text-muted">Yard trimmings</span>
+                                        </div>
+                                        <div
+                                            class="p-3 border rounded bg-organic bg-opacity-10 border-organic border-opacity-20">
+                                            <h5 class="fs-6 fw-medium mb-1 d-flex align-items-center gap-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path
+                                                        d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71">
+                                                    </path>
+                                                    <path
+                                                        d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71">
+                                                    </path>
+                                                </svg>
+                                                Environmental Impact
+                                            </h5>
+                                            <p class="text-muted small mb-0">Reduces methane emissions when composted
+                                                properly
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Electronic waste -->
+                    <div class="card shadow-sm border-0 mb-3" id="ewaste">
+                        <div class="card-header bg-transparent" id="headingEwaste">
+                            <h2 class="mb-0">
+                                <button
+                                    class="btn btn-link text-decoration-none w-100 text-start d-flex align-items-center justify-content-between"
+                                    type="button" data-bs-toggle="collapse" data-bs-target="#collapseEwaste"
+                                    aria-expanded="false" aria-controls="collapseEwaste">
+                                    <div class="d-flex p-6 gap-3">
+                                        <div class="fs-2">🟡</div>
+                                        <div>
+                                            <h3 class="fs-5 fw-semibold mb-1 text-muted">Electronic Waste<span
+                                                    class="badge border border-rounded  ms-2"
+                                                    style="color: hsl(var(--ewaste)); font-size: 0.75rem;">E-WASTE</span>
+                                            </h3>
+                                            <p class="text-muted small mb-0">Old electronics, batteries, and electronic
+                                                components containing valuable materials.</p>
+                                        </div>
+                                    </div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="accordion-icon text-muted">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </button>
+    
+                            </h2>
+                        </div>
+    
+                        <!-- ewaste -->
+                        <div id="collapseEwaste" class="accordion-collapse collapse" aria-labelledby="headingEwaste" data-bs-parent="#wasteCategoriesAccordion">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6 pb-6 p-6">
+                                        <h4 class="fs-6 fw-semibold mb-3 d-flex align-items-center gap-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                viewBox="0 0 24 24" fill="none" stroke="#198754" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path
+                                                    d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5">
+                                                </path>
+                                                <path
+                                                    d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12">
+                                                </path>
+                                                <path d="m14 16-3 3 3 3"></path>
+                                                <path d="M8.293 13.596 7.196 9.5 3.1 10.598"></path>
+                                                <path
+                                                    d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843">
+                                                </path>
+                                                <path d="m13.378 9.633 4.096 1.098 1.097-4.096"></path>
+                                            </svg>
+                                            Disposal Tips
+                                        </h4>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Take to certified e-waste recycling centers
+                                                </span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Remove personal data before disposal
+                                                </span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Don't throw batteries in regular trash
+                                                </span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Check for manufacturer take-back programs
+                                                </span>
+                                            </li>
+                                        </ul>
+                                    </div>
+    
+                                    <!-- examples -->
+                                    <div class="col-md-6">
+                                        <h4 class="fs-6 fw-semibold mb-3 d-flex align-items-center gap-2 text-muted">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-trash2  text-muted">
+                                                <path d="M3 6h18"></path>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                                <line x1="10" x2="10" y1="11" y2="17"></line>
+                                                <line x1="14" x2="14" y1="11" y2="17"></line>
+                                            </svg>
+                                            Common Examples
+                                        </h4>
+                                        <div class="d-flex gap-2 flex-wrap mb-2">
+                                            <span class="badge list_item text-muted">Old phones</span>
+                                            <span class="badge list_item text-muted">Computers</span>
+                                            <span class="badge list_item text-muted">Batteries</span>
+                                            <span class="badge list_item text-muted">Cables</span>
+                                        </div>
+                                        <div
+                                            class="p-3 border rounded bg-organic bg-opacity-10 border-organic border-opacity-20">
+                                            <h5 class="fs-6 fw-medium mb-1 d-flex align-items-center gap-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path
+                                                        d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71">
+                                                    </path>
+                                                    <path
+                                                        d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71">
+                                                    </path>
+                                                </svg>
+                                                Environmental Impact
+                                            </h5>
+                                            <p class="text-muted small mb-0">Contains precious metals worth $57 billion annually
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+    
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- paper and cardBoard -->
+                    <div class="card shadow-sm border-0 mb-3" id="paper">
+                        <div class="card-header bg-transparent" id="headingPaper">
+                            <h2 class="mb-0">
+                                <button
+                                    class="btn btn-link text-decoration-none w-100 text-start d-flex align-items-center justify-content-between"
+                                    type="button" 
+                                    data-bs-toggle="collapse" data-bs-target="#collapsePaper" aria-expanded="false" aria-controls="collapsePaper">
+                                    <div class="d-flex p-6 gap-3">
+                                        <div class="fs-2">🟠</div>
+                                        <div>
+                                            <h3 class="fs-5 fw-semibold mb-1 text-muted">Paper & Cardboard
+                                                <span
+                                                    class="badge border border-rounded  ms-2"
+                                                    style="color: hsl(var(--paper)); font-size: 0.75rem;">PAP
+                                                </span>
+                                            </h3>
+                                            <p class="text-muted small mb-0">
+                                                Newspaper, magazine, Office paper and Cardboard boxes
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="accordion-icon text-muted">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </button>
+    
+                            </h2>
+                        </div>
+    
+                        <!-- paper -->
+                        <div id="collapsePaper" class="accordion-collapse collapse" aria-labelledby="headingPaper" data-bs-parent="#wasteCategoriesAccordion">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6 pb-6 p-6">
+                                        <h4 class="fs-6 fw-semibold mb-3 d-flex align-items-center gap-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                viewBox="0 0 24 24" fill="none" stroke="#198754" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path
+                                                    d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5">
+                                                </path>
+                                                <path
+                                                    d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12">
+                                                </path>
+                                                <path d="m14 16-3 3 3 3"></path>
+                                                <path d="M8.293 13.596 7.196 9.5 3.1 10.598"></path>
+                                                <path
+                                                    d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843">
+                                                </path>
+                                                <path d="m13.378 9.633 4.096 1.098 1.097-4.096"></path>
+                                            </svg>
+                                            Disposal Tips
+                                        </h4>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Keep paper dry and clean
+                                                </span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Remove staples and plastic windows
+                                                </span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Flatten cardboard boxes
+                                                </span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Separate by type if required
+                                                </span>
+                                            </li>
+                                        </ul>
+                                    </div>
+    
+                                    <!-- examples -->
+                                    <div class="col-md-6">
+                                        <h4 class="fs-6 fw-semibold mb-3 d-flex align-items-center gap-2 text-muted">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-trash2  text-muted">
+                                                <path d="M3 6h18"></path>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                                <line x1="10" x2="10" y1="11" y2="17"></line>
+                                                <line x1="14" x2="14" y1="11" y2="17"></line>
+                                            </svg>
+                                            Common Examples
+                                        </h4>
+                                        <div class="d-flex gap-2 flex-wrap mb-2">
+                                            <span class="badge list_item text-muted">Office paper</span>
+                                            <span class="badge list_item text-muted">Cardboard boxes</span>
+                                            <span class="badge list_item text-muted">Magazines</span>
+                                            <span class="badge list_item text-muted">Newspapers</span>
+                                        </div>
+                                        <div
+                                            class="p-3 border rounded bg-organic bg-opacity-10 border-organic border-opacity-20">
+                                            <h5 class="fs-6 fw-medium mb-1 d-flex align-items-center gap-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path
+                                                        d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71">
+                                                    </path>
+                                                    <path
+                                                        d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71">
+                                                    </path>
+                                                </svg>
+                                                Environmental Impact
+                                            </h5>
+                                            <p class="text-muted small mb-0">Saves 17 trees per ton recycled</p>
+                                        </div>
+                                    </div>
+                                </div>
+    
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- glass -->
+                    <div class="card shadow-sm border-0 mb-3" id="glass">
+                        <div class="card-header bg-transparent" id="headingGlass">
+                            <h2 class="mb-0">
+                                <button
+                                    class="btn btn-link text-decoration-none w-100 text-start d-flex align-items-center justify-content-between"
+                                    type="button" 
+                                    data-bs-toggle="collapse" data-bs-target="#collapseGlass" aria-expanded="false" aria-controls="collapseGlass">
+                                    <div class="d-flex p-6 gap-3">
+                                        <div class="fs-2">⚪</div>
+                                        <div>
+                                            <h3 class="fs-5 fw-semibold mb-1 text-muted">Glass Materials
+                                                <span
+                                                    class="badge border border-rounded  ms-2"
+                                                    style="color: hsl(var(--glass)); font-size: 0.75rem;">GL
+                                                </span>
+                                            </h3>
+                                            <p class="text-muted small mb-0">
+                                                Bottles, Jar, Containers made from glass material
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="accordion-icon text-muted">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </button>
+    
+                            </h2>
+                        </div>
+    
+                        <!-- glass -->
+                        <div id="collapseGlass" class="accordion-collapse collapse" aria-labelledby="headingGlass" data-bs-parent="#wasteCategoriesAccordion">
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6 pb-6 p-6">
+                                        <h4 class="fs-6 fw-semibold mb-3 d-flex align-items-center gap-2">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                viewBox="0 0 24 24" fill="none" stroke="#198754" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round">
+                                                <path
+                                                    d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5">
+                                                </path>
+                                                <path
+                                                    d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12">
+                                                </path>
+                                                <path d="m14 16-3 3 3 3"></path>
+                                                <path d="M8.293 13.596 7.196 9.5 3.1 10.598"></path>
+                                                <path
+                                                    d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843">
+                                                </path>
+                                                <path d="m13.378 9.633 4.096 1.098 1.097-4.096"></path>
+                                            </svg>
+                                            Disposal Tips
+                                        </h4>
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Remove caps and lids
+                                                </span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Rinse containers clean
+                                                </span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2 mb-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Separate by color if required
+                                                </span>
+                                            </li>
+                                            <li class="d-flex align-items-start gap-2">
+                                                <span
+                                                    class="bg-primary rounded-circle"
+                                                    style="width: 6px; height: 6px; margin-top: 6px;">
+                                                </span>
+                                                <span
+                                                    class="small">Handle carefully to avoid breakage
+                                                </span>
+                                            </li>
+                                        </ul>
+                                    </div>
+    
+                                    <!-- examples -->
+                                    <div class="col-md-6">
+                                        <h4 class="fs-6 fw-semibold mb-3 d-flex align-items-center gap-2 text-muted">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="lucide lucide-trash2  text-muted">
+                                                <path d="M3 6h18"></path>
+                                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                                                <line x1="10" x2="10" y1="11" y2="17"></line>
+                                                <line x1="14" x2="14" y1="11" y2="17"></line>
+                                            </svg>
+                                            Common Examples
+                                        </h4>
+                                        <div class="d-flex gap-2 flex-wrap mb-2">
+                                            <span class="badge list_item text-muted">Wine bottles</span>
+                                            <span class="badge list_item text-muted">Jam jars</span>
+                                            <span class="badge list_item text-muted">Glass containers</span>
+                                            <span class="badge list_item text-muted">Beer bottles</span>
+                                        </div>
+                                        <div
+                                            class="p-3 border rounded bg-organic bg-opacity-10 border-organic border-opacity-20">
+                                            <h5 class="fs-6 fw-medium mb-1 d-flex align-items-center gap-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path
+                                                        d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71">
+                                                    </path>
+                                                    <path
+                                                        d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71">
+                                                    </path>
+                                                </svg>
+                                                Environmental Impact
+                                            </h5>
+                                            <p class="text-muted small mb-0">Can be recycled infinitely without quality loss</p>
+                                        </div>
+                                    </div>
+                                </div>
+    
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="text-center mt-5">
+            <div class="card shadow-sm bordre-0 mx-auto" style="max-width: 650px;">
+                <div class="card-body p-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" 
+                        width="55" 
+                        height="55" 
+                        viewBox="0 0 24 24" 
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                        class="lucide lucide-refresh-cw mx-auto text-primary mb-4">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                        <path d="M21 3v5h-5"></path>
+                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                        <path d="M8 16H3v5"></path>
+                    </svg>
+
+                    <h3 class="fs-3 fw-semibold mb-2">Ready to Start Recycling?</h3>
+                    <p class="text-muted mb-3">Now that you know the categories, start tracking your recycling efforts!</p>
+
+                    <a href="./recycling_tracker.html" class="btn btn-primary shadow-sm">Go to Recycling Tracker</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Toast for Did You Know -->
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div id="factToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <!-- <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#198754" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="me-2"><path d="M12 6v.5"></path><path d="M12 17.5v.5"></path><path d="M6 8h-.5"></path><path d="M17.5 8h.5"></path><path d="M2.5 2h1"></path><path d="M19.5 2h1"></path><path d="M2.5 22h1"></path><path d="M19.5 22h1"></path><path d="M4.6 2.6 5 3"></path><path d="M19 19.4l-.4.6"></path><path d="M2 5l15.1 8.6a1 1 0 0 1 0 1.8L2 22"></path><circle cx="12" cy="12" r="3"></circle></svg> -->
+                    <strong class="me-auto">💡 Did You Know?</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+                <div class="toast-body"></div>
+            </div>
+        </div>
+
+
+        </div>
+
+    </section>
+
+
+    <script src="./../script.js"></script>
+</body>
+
+</html>
