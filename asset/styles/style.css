@@ -130,6 +130,12 @@ body{
     color: #fff !important;
 }
 
+/* footer */
+.footer-bg {
+    background-color: #0c1a10;
+    background-image: linear-gradient(180deg, #0d1f11 0%, #06110a 100%);
+}
+
 
 
 
