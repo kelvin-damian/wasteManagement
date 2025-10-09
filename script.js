@@ -1,10 +1,9 @@
-document.addEventListener("DOMContentLoaded", function() {
-
+document.addEventListener("DOMContentLoaded", function () {
   //navigation bootstrap pill style
   const currentPagePath = window.location.pathname;
   const navLinks = document.querySelectorAll("#active_pill .nav-link");
-    
-  navLinks.forEach(link => {
+
+  navLinks.forEach((link) => {
     // Check if the link's href matches the current page's path
     if (link.href.includes(currentPagePath)) {
       link.classList.add("active");
@@ -20,18 +19,21 @@ document.addEventListener("DOMContentLoaded", function() {
     "Composting organic waste reduces methane emissions by up to 50%.",
     "E-waste recycling recovers precious metals worth billions of dollars annually.",
     "Recycling cardboard uses 75% less energy than making new cardboard.",
-    "Every ton of recycled plastic saves 2,000 pounds of CO2 from entering the atmosphere."
+    "Every ton of recycled plastic saves 2,000 pounds of CO2 from entering the atmosphere.",
   ];
 
-  const randomFactBtn = document.getElementById('randomFactBtn');
-  const toastElement = document.getElementById('factToast');
-  const toastBody = toastElement.querySelector('.toast-body');
-  const toast = new bootstrap.Toast(toastElement, { autohide: true, delay: 5000 });
+  const randomFactBtn = document.getElementById("randomFactBtn");
+  const toastElement = document.getElementById("factToast");
+  const toastBody = toastElement.querySelector(".toast-body");
+  const toast = new bootstrap.Toast(toastElement, {
+    autohide: true,
+    delay: 5000,
+  });
 
-  randomFactBtn.addEventListener('click', () => {
+  randomFactBtn.addEventListener("click", () => {
     const randomIndex = Math.floor(Math.random() * didYouKnowFacts.length);
     toastBody.textContent = didYouKnowFacts[randomIndex];
     toast.show();
   });
-
 });
+

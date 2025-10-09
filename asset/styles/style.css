@@ -124,6 +124,12 @@ body{
 .accordion-button:not(.collapsed) .accordion-icon { transform: rotate(180deg); }
 .card:hover { box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
 
+/* form */
+.drop-down:hover{
+    background-color: rgb(165, 236, 165) !important;
+    color: #fff !important;
+}
+
 
 
 
