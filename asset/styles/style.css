@@ -137,7 +137,16 @@ body{
 }
 
 
+.hover-link:hover {
+    color: #1fd071 !important;
+    transition: color 0.3s ease;
+}
 
+.hover-social:hover {
+    color: #1fd071 !important;
+    transform: scale(1.2);
+    transition: all 0.3s ease;
+}
 
 
 

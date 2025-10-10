@@ -6,7 +6,7 @@ function renderStats() {
 
   document.getElementById("stats").innerHTML = `
       <div class="col-md-4">
-        <div class="card text-center shadow-sm border-0">
+        <div class="card text-center border-0 card-gradient shadow-soft p-4 border-0">
           <div class="card-body">
             <i class="bi bi-trophy fs-3 mb-2 text-primary"></i>
             <div class="fs-3 fw-bold text-primary">${totalPoints}</div>
@@ -15,8 +15,8 @@ function renderStats() {
         </div>
       </div>
       <div class="col-md-4">
-        <div class="card text-center shadow-sm border-0">
-          <div class="card-body">
+        <div class="card text-center border-0 card-gradient shadow-soft p-4">
+          <div class="">
             <i class="bi bi-bullseye fs-3 mb-2 text-success"></i>
             <div class="fs-3 fw-bold text-success">${totalItems}</div>
             <div class="text-muted small">Items Recycled</div>
@@ -24,8 +24,8 @@ function renderStats() {
         </div>
       </div>
       <div class="col-md-4">
-        <div class="card text-center shadow-sm border-0">
-          <div class="card-body">
+        <div class="card text-center card-gradient shadow-soft p-4 border-0">
+          <div class="">
             <i class="bi bi-journal-check fs-3 mb-2 text-info"></i>
             <div class="fs-3 fw-bold text-info">${totalEntries}</div>
             <div class="text-muted small">Total Entries</div>
@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sortSelect = document.getElementById("sort");
   const addBtn = document.getElementById("addBtn");
 
-  // ✅ Form submission
+  // Form submission
   entryForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -124,16 +124,7 @@ function handleDelete(id) {
   renderAll();
 }
 
-//navigation bootstrap pill style
-const currentPagePath = window.location.pathname;
-const navLinks = document.querySelectorAll("#active_pill .nav-link");
 
-navLinks.forEach((link) => {
-  // Check if the link's href matches the current page's path
-  if (link.href.includes(currentPagePath)) {
-    link.classList.add("active");
-  }
-});
 
 //tracker
 const categories = [

@@ -1,14 +1,14 @@
 document.addEventListener("DOMContentLoaded", function () {
   //navigation bootstrap pill style
-  const currentPagePath = window.location.pathname;
-  const navLinks = document.querySelectorAll("#active_pill .nav-link");
+  // const currentPagePath = window.location.pathname;
+  // const navLinks = document.querySelectorAll("#active_pill .nav-link");
 
-  navLinks.forEach((link) => {
-    // Check if the link's href matches the current page's path
-    if (link.href.includes(currentPagePath)) {
-      link.classList.add("active");
-    }
-  });
+  // navLinks.forEach((link) => {
+  //   // Check if the link's href matches the current page's path
+  //   if (link.href.includes(currentPagePath)) {
+  //     link.classList.add("active");
+  //   }
+  // });
 
   //Random fact generator
   const didYouKnowFacts = [
