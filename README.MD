@@ -81,12 +81,22 @@ For realism, entries can be saved to Local Storage:
 ```html
 localStorage.setItem('recyclingData', JSON.stringify(entries));
 
-🎬 Demo Preview
-🌿 Dashboard Overview.
+>
 
-![Facts and Categories](./screenshot//fact_caegories.png)
+🎬 Demo Preview and 🌿 Dashboard Overview.
 
+## 📊 Recycling Tracker Dashboards
 
+### Facts and Categories
+![Facts and Categories](./screenshot/fact_categories.png)
+
+### Recycling Pledge Dashboard
+![Recycling Pledge Dashboard](./screenshot/pledge.png)
+
+### Recycling Tracker Dashboard
+![Recycling Tracker Dashboard](./screenshot/tracker_dashboard.png)
+
+--
 
 Visit 👉 https://kelvin-damian.github.io/wasteManagement/
 
